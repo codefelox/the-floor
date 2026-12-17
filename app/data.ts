@@ -276,6 +276,7 @@ export type Category =
   | "Apps"
   | "Pool Equipment"
   | "Video Games"
+  | "PokemonExtended"
   ;
 
 /**
@@ -10348,9 +10349,9 @@ const PokemonExtendedCategory: CategoryMetadata = {
   name: "Pokémon Extended",
   folder: "pokemon-extended",
   examples: [
-    { name: "Bulbasaur", image: "bulbasaur.png" },
-    { name: "Charizard", image: "charizard.png" },
-    { name: "Pikachu", image: "pikachu.png" },
+    { name: "Bulbasaur", image: "bulbasaur.png", alternatives: [] },
+    { name: "Charizard", image: "charizard.png", alternatives: []  },
+    { name: "Pikachu", image: "pikachu.png", alternatives: []  },
   ],
 };
 const NbaTeamsCategory: CategoryMetadata = {
@@ -10436,7 +10437,7 @@ const NhlTeamsCategory: CategoryMetadata = {
 // };
 
 export const CATEGORY_METADATA: Record<Category, CategoryMetadata> = {
-  "PokemonExtended": PokemonExtendedCategory,
+  "Pokemon Extended": PokemonExtendedCategory,
   "Airport Codes": AirportCodesCategory,
   "Amusement Parks": AmusementParksCategory,
   "Fruits": FruitsCategory,

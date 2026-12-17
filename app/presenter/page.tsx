@@ -103,7 +103,8 @@ export default function PresenterPage({
       return debugExamples;
     }
 
-    return resolveCategory(roundDetails.category, communityCategories)?.examples ?? [];
+    const rawExamples = resolveCategory(roundDetails.category, communityCategories)?.examples ?? [];
+return [...rawExamples].sort(() => Math.random() - 0.5);
   }, [roundDetails?.category, debugExamples, communityCategories]);
 
   const channel = new BroadcastChannel("the-floor-projector");

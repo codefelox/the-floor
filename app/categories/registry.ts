@@ -157,26 +157,39 @@ const resolveCuratedExample = (
   };
 };
 
-const shuffledCache = new Map<Category, ResolvedExample[]>();
+const getSharedSeed = (): number => {
+  if (typeof window === "undefined") return 1;
+  const existing = window.localStorage.getItem("floor-shuffle-seed");
+  if (existing) return Number(existing);
+  const fresh = Math.floor(Math.random() * 1000000) + 1;
+  window.localStorage.setItem("floor-shuffle-seed", String(fresh));
+  return fresh;
+};
+
+const seededShuffle = <T,>(items: T[], seed: number): T[] => {
+  const copy = [...items];
+  let s = seed;
+  for (let i = copy.length - 1; i > 0; i--) {
+    s = (s * 16807) % 2147483647;
+    const j = s % (i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
 
 export const resolveCuratedCategory = (id: Category): ResolvedCategory => {
   const meta = CATEGORY_METADATA[id];
+  const mapped = (meta.examples as Array<ImageExample | TextExample>).map(
+    (example) => resolveCuratedExample(meta.folder, example)
+  );
 
-  if (!shuffledCache.has(id)) {
-    const mapped = (meta.examples as Array<ImageExample | TextExample>).map(
-      (example) => resolveCuratedExample(meta.folder, example)
-    );
-    shuffledCache.set(
-      id,
-      mapped.sort(() => Math.random() - 0.5)
-    );
-  }
+  const categoryOffset = id.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
 
   return {
     id,
     name: meta.name,
     source: "curated",
-    examples: shuffledCache.get(id)!,
+    examples: seededShuffle(mapped, getSharedSeed() + categoryOffset),
   };
 };
 

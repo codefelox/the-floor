@@ -157,16 +157,26 @@ const resolveCuratedExample = (
   };
 };
 
+const shuffledCache = new Map<Category, ResolvedExample[]>();
+
 export const resolveCuratedCategory = (id: Category): ResolvedCategory => {
   const meta = CATEGORY_METADATA[id];
+
+  if (!shuffledCache.has(id)) {
+    const mapped = (meta.examples as Array<ImageExample | TextExample>).map(
+      (example) => resolveCuratedExample(meta.folder, example)
+    );
+    shuffledCache.set(
+      id,
+      mapped.sort(() => Math.random() - 0.5)
+    );
+  }
 
   return {
     id,
     name: meta.name,
     source: "curated",
-    examples: (meta.examples as Array<ImageExample | TextExample>).map(
-      (example) => resolveCuratedExample(meta.folder, example)
-    ),
+    examples: shuffledCache.get(id)!,
   };
 };
 

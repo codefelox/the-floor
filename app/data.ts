@@ -10346,7 +10346,7 @@ const NflTeamsCategory: CategoryMetadata = {
   ],
 };
 const PokemonExtendedCategory: CategoryMetadata = {
-  name: "Pokémon Extended",
+  name: "Pokemon Extended",
   folder: "pokemon-extended",
   examples: [
     { name: "Bulbasaur", image: "bulbasaur.png", alternatives: [] },

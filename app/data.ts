@@ -10436,7 +10436,7 @@ const NhlTeamsCategory: CategoryMetadata = {
 // };
 
 export const CATEGORY_METADATA: Record<Category, CategoryMetadata> = {
-  "PokemonExtended": PokemonExtendedCategory
+  "PokemonExtended": PokemonExtendedCategory,
   "Airport Codes": AirportCodesCategory,
   "Amusement Parks": AmusementParksCategory,
   "Fruits": FruitsCategory,

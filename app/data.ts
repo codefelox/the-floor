@@ -276,7 +276,7 @@ export type Category =
   | "Apps"
   | "Pool Equipment"
   | "Video Games"
-  | "PokemonExtended"
+  | "Pokemon Extended"
   ;
 
 /**

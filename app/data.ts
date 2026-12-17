@@ -10344,7 +10344,15 @@ const NflTeamsCategory: CategoryMetadata = {
     { name: "Washington Commanders", image: "washington-commanders.png", alternatives: ["Commanders"] },
   ],
 };
-
+const PokemonExtendedCategory: CategoryMetadata = {
+  name: "Pokémon Extended",
+  folder: "pokemon-extended",
+  examples: [
+    { name: "Bulbasaur", image: "bulbasaur.png" },
+    { name: "Charizard", image: "charizard.png" },
+    { name: "Pikachu", image: "pikachu.png" },
+  ],
+};
 const NbaTeamsCategory: CategoryMetadata = {
   name: "NBA Teams",
   folder: "nba-teams",
@@ -10428,6 +10436,7 @@ const NhlTeamsCategory: CategoryMetadata = {
 // };
 
 export const CATEGORY_METADATA: Record<Category, CategoryMetadata> = {
+  "PokemonExtended": PokemonExtendedCategory
   "Airport Codes": AirportCodesCategory,
   "Amusement Parks": AmusementParksCategory,
   "Fruits": FruitsCategory,
